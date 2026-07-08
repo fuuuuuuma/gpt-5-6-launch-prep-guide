@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎁 プレゼントキット — GPT-5.6公開前夜 準備ガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#1C3461; --brand-deep:#16284A; --brand-soft:rgba(28,52,97,.08); --brand-line:rgba(28,52,97,.22);
+    --accent:#5BBCD4; --accent-deep:#2C7A93; --accent-soft:rgba(91,188,212,.16);
+    --bg:#F7FAFC; --paper:#FFFFFF; --ink:#1C3461; --ink-mid:#4A6080; --line:rgba(28,52,97,.12);
+    --head:'Noto Sans JP';
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-height:1.75;margin:0;}
+  .doc{max-width:880px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.10);overflow:hidden;}
+  .hero{background:linear-gradient(160deg,var(--brand-soft) 0%,var(--bg) 70%);padding:46px 48px 38px;border-bottom:3px solid var(--brand-line);}
+  .hero h1{font-family:var(--head);font-weight:900;font-size:32px;color:var(--ink);line-height:1.35;}
+  .hero p{font-size:16px;color:var(--ink-mid);font-weight:700;margin-top:12px;max-width:660px;}
+  section{padding:34px 48px;border-bottom:1px solid var(--line);}
+  section h2{font-family:var(--head);font-weight:900;font-size:21px;color:var(--ink);margin-bottom:6px;}
+  section .desc{font-size:14.5px;color:var(--ink-mid);margin-bottom:14px;}
+  pre.prompt{background:var(--ink);color:#ECECEA;border-radius:12px;padding:18px 20px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;font-family:ui-monospace,Menlo,monospace;line-height:1.7;max-height:420px;overflow-y:auto;}
+  .btns{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);border:2px solid var(--accent-deep);color:var(--ink);border-radius:999px;padding:10px 22px;font-family:var(--head);font-weight:900;font-size:14px;cursor:pointer;text-decoration:none;}
+  .btn.ghost{background:var(--paper);border:1.5px solid var(--line);color:var(--brand-deep);}
+  .note{font-size:12.5px;color:var(--ink-mid);margin-top:10px;}
+  ol.steps{padding-left:22px;} ol.steps li{font-size:15px;margin-bottom:8px;}
+  .box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:16px 20px;font-size:14px;}
+  footer{background:var(--ink);color:#EBEBE7;padding:28px 48px;font-size:12.5px;line-height:1.8;}
+  footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="hero">
+    <h1>🎁 GPT-5.6公開前夜 プレゼントキット</h1>
+    <p>GPT-5.6が来る前にやっておくべき準備を、そのまま使える形にまとめました。コピペでもダウンロードでも受け取れます。</p>
+  </div>
+
+  <section id="kit1">
+    <h2>1. GPT-5.6公開前 準備計画表</h2>
+    <div class="desc">5つの準備をチェックリスト化したものです。そのままメモアプリに貼り付けて使えます。</div>
+    <pre class="prompt" id="p1">■ GPT-5.6公開前 準備チェックリスト
+
+□ ①タスクの棚卸し
+  □ 今のワークフローで使っているAIタスクを書き出した
+  □ 各タスクを「高コスト・高品質（Sol相当）」「バランス（Terra相当）」
+    「低コスト・高速（Luna相当）」の3段階に仮分類した
+  □ 一番強いモデルに全部投げていないか見直した
+
+□ ②比較用の基準出力を保存
+  □ 普段よく使うプロンプトを3〜5個リストアップした
+  □ 今使っているモデル（Fable 5・Opus 4.8・GPT-5.5など）で
+    実際に実行し、出力を保存した
+  □ 各出力にトークン数・料金・応答時間のメモを添えた
+
+□ ③セキュリティ・ジェイルブレーク動向の注視
+  □ 今使っているAIの提供元（OpenAI／Anthropic等）の
+    安全性レポート・System Cardの場所を確認した
+  □ セキュリティ関連タスクを単一モデルに全面依存させていないか確認した
+  □ 定期チェックの頻度を決めた（例：週1回、公式ブログを確認）
+
+□ ④ファイル・プロンプトの整理
+  □ モデル別にプロンプトを保存するフォルダ構成を決めた
+    （テンプレートは kit/folder-structure.md 参照）
+  □ 「公開前の基準出力」を専用フォルダに退避した
+
+□ ⑤過度な期待をしない・一次情報を待つ
+  □ 「一般公開」でも全プラン・全機能が即フル解放とは限らないことを認識した
+  □ 公開直後は条件が変わりうることを前提に、焦って契約変更・移行しないと決めた
+  □ 7月9日（GPT-5.6公開予定）・7月12日（Fable 5無償枠の節目）を
+    カレンダーに入れた
+
+■ 公開後にやること（メモ欄）
+  □ 同じプロンプトでGPT-5.6の出力を取得し、基準出力と比較する
+  □ 比較結果をもとに、タスクごとのモデル使い分けを確定する</pre>
+    <div class="btns">
+      <button class="btn" onclick="copyPrompt('p1', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p1','gpt56-prep-checklist.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+  </section>
+
+  <section id="kit2">
+    <h2>2. 比較検証用プロンプト集</h2>
+    <div class="desc">公開前に基準出力を残し、公開後に体感ではなく実際の差分で比較するためのプロンプトです。</div>
+    <pre class="prompt" id="p2">【①公開前：基準出力を残すためのテンプレ】
+
+次のタスクを、いつも通りの精度で実行してください。
+出力の最後に「使用モデル名」「体感の応答時間」「出力にかかったおおよそのトークン数」も添えてください。
+
+タスク内容：
+〔ここに実務でよく使う指示を貼り付ける。例：会議メモを議事録形式に整形する／
+仕様書からタスク一覧を抽出する／長文を3行に要約する、など〕
+
+【②公開後：GPT-5.6との比較用テンプレ】
+
+上と全く同じタスクを、GPT-5.6で実行してください。
+
+タスク内容：
+〔①と同じ内容を貼り付ける〕
+
+実行後、以下の観点で前回（別モデル）の出力と比較して教えてください。
+・出力の質は変わったか（具体的にどこが良くなった／悪くなったか）
+・トークン数・応答速度に違いはあったか
+・長時間・多段階のタスクの場合、安定性に違いはあったか
+
+【③タスクの重さで振り分けを仮決めするための質問】
+
+今から挙げるタスクについて、それぞれ
+「高コスト・高品質が必要（Sol相当）」
+「バランスで十分（Terra相当）」
+「低コスト・高速で十分（Luna相当）」
+のどれに近いか、理由と一緒に分類してください。
+
+タスク一覧：
+〔ここに自分の業務でよく発生するタスクを箇条書きで貼り付ける〕</pre>
+    <div class="btns">
+      <button class="btn" onclick="copyPrompt('p2', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p2','gpt56-comparison-prompts.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+  </section>
+
+  <section id="kit3">
+    <h2>3. ファイル構成テンプレート</h2>
+    <div class="desc">モデル別にプロンプト・出力を整理するためのフォルダ構成です。</div>
+    <pre class="prompt" id="p3">prompts/
+├── baseline_before_launch/        ← GPT-5.6公開前に取った基準出力
+│   ├── task1_meeting-notes.md
+│   ├── task2_spec-extraction.md
+│   └── task3_summary.md
+│
+├── sol/                            ← GPT-5.6 Sol向け（高コスト・高品質タスク）
+│   └── （複雑な設計判断・長時間エージェントタスクのプロンプト）
+│
+├── terra/                          ← GPT-5.6 Terra向け（バランス型タスク）
+│   └── （日常的な文書分析・顧客対応自動化のプロンプト）
+│
+├── luna/                           ← GPT-5.6 Luna向け（低コスト・高速タスク）
+│   └── （要約・下書き・大量の定型処理のプロンプト）
+│
+└── comparison_results/             ← 公開後の比較結果まとめ
+    ├── 2026-07-09_first-comparison.md
+    └── notes.md
+
+【各ファイルの中身の型（例）】
+
+# タスク名
+
+## プロンプト
+（実際に投げた指示文）
+
+## 出力（モデル名・日付）
+（実際の出力、または要点の抜粋）
+
+## メモ
+- トークン数の目安：
+- 応答速度の体感：
+- 品質の所感：</pre>
+    <div class="btns">
+      <button class="btn" onclick="copyPrompt('p3', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p3','gpt56-folder-structure.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+  </section>
+
+  <section id="kit4">
+    <h2>4. Skills（比較検証の仕組み化テンプレート）</h2>
+    <div class="desc">Claude Code / Codex それぞれで使える、比較検証を仕組み化するための簡易テンプレートです。</div>
+    <pre class="prompt" id="p4">【Claude Code版：.claude/skills/gpt56-compare/SKILL.md のひな形】
+
+---
+name: gpt56-compare
+description: GPT-5.6公開前後でモデルの出力を比較検証する。基準出力の保存と、公開後の差分レポート作成を行う。
+---
+
+# GPT-5.6比較検証
+
+## 使い方
+- 公開前: `/gpt56-compare baseline &lt;タスク名&gt;` で、今使っているモデルの出力を
+  prompts/baseline_before_launch/ に保存する
+- 公開後: `/gpt56-compare vs &lt;タスク名&gt;` で、同じプロンプトをGPT-5.6に投げ、
+  保存済みの基準出力と並べて差分レポートを作る
+
+## 手順
+1. prompts/baseline_before_launch/&lt;タスク名&gt;.md を読み、プロンプト本文を取得する
+2. 指定されたモデルで同じプロンプトを実行する
+3. 出力の質・トークン数・応答速度の3観点で簡潔な比較メモを作成する
+4. prompts/comparison_results/ に日付付きで保存する
+
+
+【Codex版：AGENTS.md への追記スニペット】
+
+## GPT-5.6比較検証タスク
+
+ユーザーが「GPT-5.6と比較して」「基準出力を取って」と依頼したときの手順:
+
+1. `prompts/baseline_before_launch/` 配下の該当ファイルからプロンプト本文を読む
+2. 同じプロンプトを実行し、出力を得る
+3. 出力の質・トークン数・応答速度の3観点で、保存済みの基準出力と比較する
+4. 比較結果を `prompts/comparison_results/&lt;日付&gt;_&lt;タスク名&gt;.md` に保存する
+5. 断定的な優劣判定はせず、観点ごとの違いを事実ベースで報告する</pre>
+    <div class="btns">
+      <button class="btn" onclick="copyPrompt('p4', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p4','gpt56-compare-skills.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>受け取り方・使い方</h2>
+    <ol class="steps">
+      <li>各キットの「📋 コピー」でクリップボードにコピー、または「⬇ ダウンロード」でファイル保存できます</li>
+      <li>GitHubリポジトリの <code>kit/</code> フォルダからも、Markdownのコードブロックとして直接コピーできます</li>
+      <li>①は今すぐ、②③④は公開前〜公開後の実際の作業タイミングで使ってください</li>
+    </ol>
+    <div class="box">出力内容は必ずご自身でレビューしてから業務にお使いください。仕様・料金・公開条件は変更される可能性があります。</div>
+  </section>
+
+  <footer>
+    本資料は「GPT-5.6公開前夜 — リーク情報とFable 5の教訓で立てる準備計画」のプレゼントキットです。<br>
+    全文・スライド・1枚資料は <a href="https://fuuuuuuma.github.io/gpt-5-6-launch-prep-guide/">リポジトリ</a> をご覧ください。
+  </footer>
+</div>
+
+<script>
+function copyTextWithFallback(text){
+  function fallback(){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch(e){ return false; }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(fallback);
+  }
+  return Promise.resolve(fallback());
+}
+
+function showCopyResult(btn, ok){
+  const orig = btn.textContent;
+  btn.textContent = ok ? '✔ コピーしました！' : '✖ コピーできませんでした。⬇ ダウンロードをご利用ください';
+  setTimeout(() => { btn.textContent = orig; }, ok ? 1800 : 3500);
+}
+
+async function copyPrompt(id, btn){
+  const ok = await copyTextWithFallback(document.getElementById(id).textContent);
+  showCopyResult(btn, ok);
+}
+
+function downloadText(id, filename, btn){
+  try {
+    const text = document.getElementById(id).textContent;
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch(e){
+    if(btn){ const orig = btn.textContent; btn.textContent = '✖ 保存できません。上のコピーをご利用ください'; setTimeout(() => { btn.textContent = orig; }, 3500); }
+  }
+}
+</script>
+</body>
+</html>

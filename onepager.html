@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-5.6公開前夜 — リーク情報とFable 5の教訓で立てる準備計画（1枚資料）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
+  :root{
+    --brand:#1C3461; --brand-deep:#16284A; --brand-soft:rgba(28,52,97,.08); --brand-line:rgba(28,52,97,.22);
+    --accent:#5BBCD4; --accent-deep:#2C7A93; --accent-soft:rgba(91,188,212,.16);
+    --bg:#F7FAFC; --paper:#FFFFFF; --ink:#1C3461; --ink-mid:#4A6080; --ink-sub:#8098B4; --line:rgba(28,52,97,.12);
+    --head:'Noto Sans JP';
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-height:1.7;}
+  .doc{max-width:880px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.10);overflow:hidden;}
+  .draft-tag{background:var(--brand-deep);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:7px;letter-spacing:.4px;}
+  /* hero */
+  .hero{position:relative;background:linear-gradient(160deg,var(--brand-soft) 0%,var(--bg) 70%);padding:50px 52px 44px;border-bottom:3px solid var(--brand-line);overflow:hidden;}
+  .hero .coin{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--accent);opacity:.15;top:-52px;right:-36px;}
+  .hero .chan{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .hero .chan img{width:50px;height:50px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.16);}
+  .hero .chan b{font-family:var(--head);font-weight:900;color:var(--brand-deep);font-size:17px;}
+  .hero .chan b small{display:block;font-size:11px;color:var(--ink-mid);font-weight:500;letter-spacing:.4px;}
+  .eyebrow{font-family:var(--head);font-weight:900;color:var(--brand-deep);letter-spacing:2px;font-size:13px;display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;}
+  .eyebrow::before{content:'▸';background:var(--accent);color:var(--ink);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;}
+  h1{font-family:var(--head);font-weight:900;font-size:40px;line-height:1.25;color:var(--ink);}
+  h1 .hl{color:var(--brand-deep);}
+  .hero p.sub{font-size:18px;color:var(--ink-mid);font-weight:700;margin-top:14px;max-width:660px;}
+  .meta{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;}
+  .meta span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13px;font-weight:700;color:var(--ink-mid);}
+  .meta span.k{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);}
+  /* toc */
+  .tocbar{background:var(--brand-soft);border-bottom:1px solid var(--line);padding:16px 52px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tocbar a{font-size:13px;font-weight:700;color:var(--brand-deep);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 13px;}
+  .tocbar a:hover{border-color:var(--brand);}
+  /* section */
+  section{padding:40px 52px;border-bottom:1px solid var(--line);}
+  .sec-h{display:flex;align-items:center;gap:13px;margin-bottom:22px;}
+  .sec-h .no{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--accent-deep);}
+  .sec-h h2{font-family:var(--head);font-weight:900;font-size:25px;color:var(--ink);}
+  p.body{font-size:16px;color:var(--ink);margin-bottom:12px;}
+  p.note{font-size:13px;color:var(--ink-mid);} .hl{color:var(--brand-deep);font-weight:700;} .hl-a{color:var(--accent-deep);font-weight:700;}
+  .lead{font-size:17px;color:var(--ink-mid);font-weight:700;}
+  /* TL;DR */
+  .tldr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;}
+  .tldr .t{background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 15px;}
+  .tldr .t .k{font-family:var(--head);font-weight:900;color:var(--ink);font-size:13px;margin-bottom:6px;}
+  .tldr .t p{font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;}
+  /* lists */
+  .bullets{list-style:none;} .bullets li{font-size:16px;font-weight:700;color:var(--ink);padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);}
+  .bullets li::before{content:'';position:absolute;left:2px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:var(--accent);}
+  .checks{list-style:none;} .checks li{font-size:15px;color:var(--ink);padding:7px 0 7px 26px;position:relative;}
+  .checks li::before{content:'✔';position:absolute;left:2px;color:var(--brand);font-weight:900;}
+  /* 2-col */
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
+  .imgbox{border:2px dashed var(--brand-line);border-radius:12px;background:var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep);font-weight:700;text-align:center;padding:18px;min-height:170px;}
+  .imgbox .ic{font-size:28px;margin-bottom:6px;} .imgbox small{display:block;color:var(--ink-mid);font-weight:500;font-size:11.5px;margin-top:4px;}
+  /* flow */
+  .flow{display:flex;align-items:stretch;gap:0;}
+  .flow .step{flex:1;background:var(--bg);border:1.5px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:13px 9px;text-align:center;}
+  .flow .step .t{font-family:var(--head);font-weight:900;font-size:14px;color:var(--ink);margin-bottom:4px;}
+  .flow .step .d{font-size:11px;color:var(--ink-mid);line-height:1.4;}
+  .flow .arrow{display:flex;align-items:center;color:var(--accent);font-size:20px;font-weight:900;padding:0 4px;}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .stat{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;text-align:center;}
+  .stat .n{font-family:var(--head);font-size:36px;font-weight:900;color:var(--brand-deep);line-height:1;} .stat .n small{font-size:16px;}
+  .stat .u{font-size:12px;color:var(--ink-mid);margin-top:4px;} .stat .l{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;}
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .cards .c{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
+  .cards .c.accent{border-color:var(--brand);border-width:2px;background:var(--paper);}
+  .cards .c .pin{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 2px 0 var(--accent-deep);}
+  .cards .c h3{font-family:var(--head);font-weight:900;font-size:16px;color:var(--ink);margin-bottom:6px;} .cards .c p{font-size:13px;color:var(--ink-mid);line-height:1.55;}
+  .cards .c .mark{font-size:11px;font-weight:700;color:var(--brand-deep);margin-top:7px;}
+  /* before/after */
+  .ba{display:flex;align-items:stretch;gap:14px;}
+  .ba .panel{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;}
+  .ba .panel.after{border-color:var(--brand);border-width:2px;background:var(--paper);}
+  .ba .panel .tag{font-family:var(--head);font-weight:900;font-size:12px;border-radius:999px;padding:3px 11px;display:inline-block;margin-bottom:9px;}
+  .ba .panel.before .tag{background:var(--line);color:var(--ink-mid);} .ba .panel.after .tag{background:var(--brand);color:#fff;}
+  .ba .panel ul{list-style:none;} .ba .panel li{font-size:14px;color:var(--ink);padding:5px 0 5px 20px;position:relative;}
+  .ba .panel.before li::before{content:'×';position:absolute;left:0;color:var(--ink-sub);font-weight:900;}
+  .ba .panel.after li::before{content:'○';position:absolute;left:0;color:var(--brand);font-weight:900;}
+  .ba .mid{display:flex;align-items:center;color:var(--accent);font-size:26px;font-weight:900;}
+  /* table */
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;}
+  table.cmp th,table.cmp td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);}
+  table.cmp thead th{background:var(--ink);color:#fff;font-family:var(--head);font-weight:700;}
+  table.cmp thead th:first-child{background:var(--brand-deep);}
+  table.cmp tbody tr:last-child td{border-bottom:none;} table.cmp td:first-child{font-weight:700;}
+  table.cmp .yes{color:var(--brand-deep);font-weight:900;} table.cmp .no{color:var(--ink-mid);}
+  /* price */
+  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .price .p{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
+  .price .p.best{border:2px solid var(--accent);position:relative;background:var(--paper);}
+  .price .p.best::before{content:'人気';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:11px;border-radius:999px;padding:2px 12px;}
+  .price .p .name{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);}
+  .price .p .amt{font-family:var(--head);font-size:28px;font-weight:900;color:var(--brand-deep);margin:6px 0;} .price .p .amt small{font-size:12px;color:var(--ink-mid);}
+  .price .p ul{list-style:none;text-align:left;margin-top:8px;} .price .p li{font-size:12px;color:var(--ink-mid);padding:4px 0 4px 18px;position:relative;}
+  .price .p li::before{content:'✔';position:absolute;left:0;color:var(--brand);}
+  /* feature grid */
+  .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+  .feat .f{background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:13px;text-align:center;}
+  .feat .f .ic{width:34px;height:34px;border-radius:9px;background:var(--brand-soft);color:var(--brand-deep);font-family:var(--head);font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 7px;}
+  .feat .f b{font-size:13px;color:var(--ink);display:block;} .feat .f span{font-size:11px;color:var(--ink-mid);}
+  /* map */
+  .map{list-style:none;} .map li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--ink);padding:11px 14px;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
+  .map li .q{flex:1;} .map li .ar{color:var(--accent);font-weight:900;} .map li .a{flex:1.3;color:var(--brand-deep);font-weight:700;}
+  /* steps */
+  .steps{list-style:none;} .steps li{font-size:15px;font-weight:600;color:var(--ink);padding:11px 14px 11px 50px;position:relative;margin-bottom:9px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;}
+  .steps li .n{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:27px;height:27px;background:var(--accent);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:900;font-size:13px;box-shadow:0 2px 0 var(--accent-deep);}
+  /* prompt */
+  .prompt{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--ink);color:#ECECEA;border-radius:10px;padding:14px 16px;line-height:1.65;margin-top:10px;}
+  .prompt .c{color:var(--accent);} .prompt .cm{color:var(--ink-sub);}
+  /* cycle */
+  .cycle{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .cycle .node{width:120px;height:120px;border-radius:50%;background:var(--brand-soft);border:2px solid var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;}
+  .cycle .node b{font-family:var(--head);font-size:14px;color:var(--brand-deep);} .cycle .node span{font-size:10.5px;color:var(--ink-mid);}
+  .cycle .ar{color:var(--accent);font-size:22px;font-weight:900;}
+  /* faq */
+  .faq .qa{background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:13px 16px;margin-bottom:9px;}
+  .faq .qa .q{font-family:var(--head);font-weight:900;font-size:15px;color:var(--brand-deep);} .faq .qa .q::before{content:'Q. ';color:var(--accent-deep);}
+  .faq .qa .a{font-size:14px;color:var(--ink-mid);margin-top:4px;} .faq .qa .a::before{content:'A. ';color:var(--ink);font-weight:700;}
+  /* timeline */
+  .timeline .row{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);}
+  .timeline .tbadge{flex-shrink:0;background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;border-radius:7px;padding:5px 12px;font-size:13px;min-width:84px;text-align:center;}
+  .timeline .row b{font-family:var(--head);font-size:15px;color:var(--ink);} .timeline .row p{font-size:13px;color:var(--ink-mid);margin-top:2px;}
+  /* note box */
+  .box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:18px 20px;}
+  .box h3{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:16px;margin-bottom:8px;}
+  .box ul{margin-left:18px;font-size:14px;color:var(--ink);} .box li{margin-bottom:5px;}
+  /* footer */
+  footer{background:var(--ink);color:#EBEBE7;padding:36px 52px;}
+  footer .frow{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
+  footer .lg{display:flex;align-items:center;gap:11px;} footer .lg img{width:44px;height:44px;border-radius:50%;}
+  footer .lg b{font-family:var(--head);font-weight:900;color:#fff;font-size:15px;} footer .lg b small{display:block;font-size:11px;color:#9C9C96;font-weight:500;}
+  footer .cta{background:var(--accent);color:var(--ink);border-radius:999px;padding:11px 24px;font-family:var(--head);font-weight:900;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;}
+  footer .src{font-size:12px;color:#9C9C96;margin-top:16px;line-height:1.8;} footer .src a{color:var(--accent);text-decoration:none;}
+  .secsub{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);margin:18px 0 10px;}
+  /* ===== 追加: 実データ再現コンポーネント ===== */
+  .barchart .bars{display:flex;align-items:flex-end;gap:6px;height:170px;border-left:2px solid var(--line);border-bottom:2px solid var(--line);padding:8px 6px 0;}
+  .barchart .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .barchart .bar .v{font-size:10px;font-weight:900;color:var(--ink);margin-bottom:3px;}
+  .barchart .bar .fill{width:100%;border-radius:4px 4px 0 0;background:var(--line);}
+  .barchart .bar .fill.hi{background:linear-gradient(180deg,var(--accent),var(--accent-deep));}
+  .barchart .bar .fill.mid{background:var(--brand);}
+  .barchart .bar .lbl{font-size:9px;color:var(--ink-mid);margin-top:6px;text-align:center;line-height:1.25;}
+  .xpost{background:#000;border-radius:16px;padding:16px 18px;color:#fff;}
+  .xpost .head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .xpost .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#5BBCD4,#1C3461);flex-shrink:0;}
+  .xpost .nm{font-weight:900;font-size:13px;} .xpost .id{color:#8B98A5;font-size:11px;}
+  .xpost .body{font-size:13.5px;line-height:1.5;margin-bottom:10px;}
+  .xpost .cosmic{border-radius:10px;overflow:hidden;position:relative;height:110px;background:radial-gradient(circle at 62% 45%,#FFD86B 0%,#FF9A3D 18%,#20242e 42%);margin-bottom:8px;}
+  .xpost .cosmic .tag{position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:1px;color:#fff;opacity:.85;}
+  .xpost .cosmic .moon{position:absolute;left:14%;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#9CA3AF;}
+  .xpost .cosmic .sol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--head);font-weight:900;font-size:20px;color:#fff;text-shadow:0 0 16px #FF9A3D;}
+  .xpost .cosmic .earth{position:absolute;right:14%;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6FBF73,#2C6FB0);}
+  .xpost .cosmic .lbl-l,.xpost .cosmic .lbl-r{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;color:#fff;font-weight:700;}
+  .xpost .cosmic .lbl-l{left:5%;} .xpost .cosmic .lbl-r{right:5%;}
+  .xpost .meta2{color:#8B98A5;font-size:10.5px;margin-bottom:8px;}
+  .xpost .stats2{display:flex;gap:16px;color:#8B98A5;font-size:11px;border-top:1px solid #2F3336;padding-top:8px;}
+  .xpost .verified{color:#1D9BF0;}
+  .cosmic-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+  .cosmic-cards .cc{border-radius:13px;padding:14px 10px;text-align:center;color:#fff;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+  .cosmic-cards .cc .body{width:44px;height:44px;border-radius:50%;margin:0 auto 8px;}
+  .cosmic-cards .cc.sol{background:radial-gradient(circle at 50% 30%,#3a2b12,#100b06);} .cosmic-cards .cc.sol .body{background:radial-gradient(circle at 40% 35%,#FFE199,#FF9A3D 55%,#C1571C);}
+  .cosmic-cards .cc.terra{background:radial-gradient(circle at 50% 30%,#132133,#0a0f18);} .cosmic-cards .cc.terra .body{background:radial-gradient(circle at 35% 35%,#8FD1F0,#2C6FB0 60%,#123a5c);}
+  .cosmic-cards .cc.luna{background:radial-gradient(circle at 50% 30%,#22232a,#0c0d10);} .cosmic-cards .cc.luna .body{background:radial-gradient(circle at 40% 35%,#E9EBEF,#9CA3AF 60%,#5B6270);}
+  .cosmic-cards .cc .nm{font-family:var(--head);font-weight:900;font-size:15px;} .cosmic-cards .cc .role{font-size:9px;opacity:.8;margin-bottom:5px;}
+  .cosmic-cards .cc .price2{font-size:10px;opacity:.92;line-height:1.4;} .cosmic-cards .cc .price2 b{font-size:11px;}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="kawaru-logo" viewBox="0 0 406 93">
+    <rect x="6.67572e-06" y="13.4815" width="7.93029" height="74.5447" fill="currentColor"/>
+    <path d="M18.2397 52.7235L24.2772 47.5817L57.8911 88.0582L48.3318 88.0582L18.2397 52.7235Z" fill="#5BBCD4"/>
+    <path d="M34.8933 49.5514L40.9308 44.4096L77.2278 88.0366L67.4075 88.0262L34.8933 49.5514Z" fill="#5BBCD4"/>
+    <rect x="57.1908" y="2.92276" width="7.93029" height="83.5485" transform="rotate(42.3764 57.1908 2.92276)" fill="currentColor"/>
+    <rect x="59.4772" width="7.93029" height="22.2048" fill="currentColor"/>
+    <rect x="44.4096" y="7.9303" width="7.93029" height="22.9978" transform="rotate(-90 44.4096 7.9303)" fill="currentColor"/>
+    <path d="M110.882 61.3999L110.204 47.3281L135.413 20.7649H148.958L126.233 45.2211L119.46 52.4451L110.882 61.3999ZM99.9703 73.4399V20.7649H112.086V73.4399H99.9703ZM136.015 73.4399L117.278 50.4886L125.254 41.8349L150.237 73.4399H136.015ZM181.053 73.4399V65.5386L180.301 63.8079V49.6609C180.301 47.1525 179.523 45.196 177.968 43.7914C176.463 42.3867 174.13 41.6844 170.97 41.6844C168.813 41.6844 166.681 42.0355 164.574 42.7379C162.517 43.39 160.761 44.293 159.306 45.4469L155.092 37.2446C157.299 35.6895 159.958 34.4855 163.069 33.6326C166.179 32.7798 169.339 32.3534 172.55 32.3534C178.721 32.3534 183.512 33.8082 186.923 36.7179C190.334 39.6275 192.04 44.1676 192.04 50.3381V73.4399H181.053ZM168.712 74.0419C165.552 74.0419 162.843 73.5151 160.585 72.4616C158.328 71.358 156.597 69.878 155.393 68.0219C154.189 66.1657 153.587 64.0838 153.587 61.7761C153.587 59.3681 154.164 57.2611 155.318 55.4551C156.522 53.6491 158.403 52.2445 160.962 51.2411C163.52 50.1876 166.856 49.6609 170.97 49.6609H181.731V56.5086H172.249C169.49 56.5086 167.584 56.9601 166.53 57.8631C165.527 58.7661 165.025 59.8949 165.025 61.2494C165.025 62.7544 165.602 63.9584 166.756 64.8614C167.96 65.7142 169.59 66.1406 171.647 66.1406C173.604 66.1406 175.359 65.6891 176.915 64.7861C178.47 63.833 179.599 62.4534 180.301 60.6474L182.107 66.0654C181.254 68.674 179.699 70.6556 177.441 72.0101C175.184 73.3646 172.274 74.0419 168.712 74.0419ZM213.443 73.4399L198.844 32.9554H209.906L222.021 67.7961H216.754L229.396 32.9554H239.329L251.594 67.7961H246.327L258.818 32.9554H269.203L254.529 73.4399H243.166L232.406 43.5656H235.867L224.73 73.4399H213.443ZM300.427 73.4399V65.5386L299.675 63.8079V49.6609C299.675 47.1525 298.897 45.196 297.342 43.7914C295.837 42.3867 293.504 41.6844 290.344 41.6844C288.187 41.6844 286.055 42.0355 283.948 42.7379C281.891 43.39 280.135 44.293 278.68 45.4469L274.466 37.2446C276.674 35.6895 279.332 34.4855 282.443 33.6326C285.553 32.7798 288.714 32.3534 291.924 32.3534C298.095 32.3534 302.886 33.8082 306.297 36.7179C309.708 39.6275 311.414 44.1676 311.414 50.3381V73.4399H300.427ZM288.086 74.0419C284.926 74.0419 282.217 73.5151 279.959 72.4616C277.702 71.358 275.971 69.878 274.767 68.0219C273.563 66.1657 272.961 64.0838 272.961 61.7761C272.961 59.3681 273.538 57.2611 274.692 55.4551C275.896 53.6491 277.777 52.2445 280.336 51.2411C282.894 50.1876 286.23 49.6609 290.344 49.6609H301.105V56.5086H291.623C288.864 56.5086 286.958 56.9601 285.904 57.8631C284.901 58.7661 284.399 59.8949 284.399 61.2494C284.399 62.7544 284.976 63.9584 286.13 64.8614C287.334 65.7142 288.964 66.1406 291.021 66.1406C292.978 66.1406 294.734 65.6891 296.289 64.7861C297.844 63.833 298.973 62.4534 299.675 60.6474L301.481 66.0654C300.628 68.674 299.073 70.6556 296.815 72.0101C294.558 73.3646 291.648 74.0419 288.086 74.0419ZM324.296 73.4399V32.9554H335.508V44.3934L333.928 41.0824C335.132 38.2229 337.063 36.0657 339.722 34.6109C342.381 33.1059 345.617 32.3534 349.429 32.3534V43.1894C348.928 43.1392 348.476 43.1141 348.075 43.1141C347.674 43.064 347.247 43.0389 346.796 43.0389C343.585 43.0389 340.976 43.967 338.97 45.8231C337.013 47.6291 336.035 50.4635 336.035 54.3264V73.4399H324.296ZM376.043 74.0419C372.681 74.0419 369.671 73.3897 367.013 72.0854C364.404 70.781 362.372 68.7995 360.917 66.1406C359.462 63.4316 358.735 59.9952 358.735 55.8314V32.9554H370.474V54.1006C370.474 57.4618 371.176 59.945 372.581 61.5504C374.036 63.1055 376.068 63.8831 378.676 63.8831C380.482 63.8831 382.088 63.5069 383.492 62.7544C384.897 61.9517 386.001 60.7477 386.803 59.1424C387.606 57.4869 388.007 55.43 388.007 52.9719V32.9554H399.746V73.4399H388.609V62.3029L390.641 65.5386C389.287 68.348 387.28 70.48 384.621 71.9349C382.012 73.3395 379.153 74.0419 376.043 74.0419Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="doc">
+
+  <div class="hero">
+    <span class="coin"></span>
+    <div class="chan"><svg width="132" height="30" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
+    <div class="eyebrow">ONE-PAGE GUIDE</div>
+    <h1>GPT-5.6公開前夜<br><span class="hl">リーク情報とFable 5の教訓</span>で立てる準備計画</h1>
+    <p class="sub">一般公開は今週木曜。そのわずか数日でAnthropic側にも動きがあった——今、何を準備すべきか1ページに整理しました。</p>
+    <div class="meta"><span class="k">2026年7月8日時点</span><span>リーク情報＋実務準備</span><span>所要10分</span><span>図解・比較表つき</span><span>出典つき</span></div>
+  </div>
+
+  <div class="tocbar">
+    <a href="#s1">① リーク情報</a><a href="#s2">② Fable 5の停止と復活</a><a href="#s3">③ 改めて振り返るGPT-5.6</a><a href="#s4">④ 公開前の5つの準備</a>
+    <a href="#s5">⑤ セキュリティ・整理</a><a href="#s6">⑥ 実践ステップ</a><a href="#s7">⑦ FAQ</a><a href="#s8">⑧ これから・注意</a>
+  </div>
+
+  <!-- TL;DR -->
+  <section>
+    <div class="sec-h"><div class="no">!</div><h2>まず3行で</h2></div>
+    <div class="tldr">
+      <div class="t"><div class="k">POINT 1</div><p>OpenAI公式Xが「GPT-5.6 Sol・Terra・Lunaは今週木曜(7/9)に一般公開」と発表</p></div>
+      <div class="t"><div class="k">POINT 2</div><p>同時期、Fable 5とMythos 5は政府規制で全面停止→7/1復活。無償枠は7/12まで延長中</p></div>
+      <div class="t"><div class="k">POINT 3</div><p>両陣営とも「サイバー能力」が焦点。公開までの残り時間でやるべき準備を整理する</p></div>
+    </div>
+    <div class="secsub">今、二つの締切が同時に迫っている</div>
+    <div class="stats">
+      <div class="stat"><div class="n">7/8</div><div class="u">今日（水）</div><div class="l">この資料の時点</div></div>
+      <div class="stat"><div class="n">7/9</div><div class="u">GPT-5.6 一般公開予定</div><div class="l">OpenAI公式Xで確定</div></div>
+      <div class="stat"><div class="n">7/12</div><div class="u">Fable 5 無償枠締切</div><div class="l">Anthropicが延長発表</div></div>
+    </div>
+  </section>
+
+  <!-- 1 リーク情報 -->
+  <section id="s1">
+    <div class="sec-h"><div class="no">1</div><h2>今日、OpenAI公式が投稿した内容</h2></div>
+    <div class="row2">
+      <div class="xpost">
+        <div class="head"><span class="av"></span><div><span class="nm">OpenAI</span> <span class="verified">✓</span><br><span class="id">@OpenAI</span></div></div>
+        <div class="body">GPT-5.6 Sol, along with Terra and Luna, will launch publicly this Thursday.<br>We're expanding preview access globally now.</div>
+        <div class="cosmic"><span class="tag">COMING THURSDAY</span><span class="moon"></span><span class="lbl-l">Luna</span><span class="sol">Sol</span><span class="lbl-r">Terra</span><span class="earth"></span></div>
+        <div class="meta2">3:59 · 2026年7月8日</div>
+        <div class="stats2"><span>💬 1.2K</span><span>🔁 3.6K</span><span>♡ 20.8K</span><span>🔖 1.9K</span></div>
+      </div>
+      <div><p class="body">投稿日は<span class="hl">2026年7月8日（水）</span>。「今週木曜」は翌日の<span class="hl">7月9日</span>を指す。これは「リーク」ではなくOpenAI公式の発表だが、Axiosが同日、政府による制限解除を先にスクープしている。</p></div>
+    </div>
+    <div class="secsub">実はGPT-5.6も「政府の要請」で足止めされていた</div>
+    <div class="flow">
+      <div class="step"><div class="t">① 6/25</div><div class="d">ホワイトハウスが段階公開を要請</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">② 6/26発表</div><div class="d">限定パートナーのみ。OpenAIは公に異議</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">③ 追加テスト</div><div class="d">商務省CAISIが検証</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">④ 7/8解除</div><div class="d">Axiosスクープ→OpenAIが公式発表</div></div>
+    </div>
+    <div class="secsub">もう一つの視点：サイバー能力の評価</div>
+    <div class="stats">
+      <div class="stat"><div class="n">約1/3</div><div class="u">ExploitBenchの出力トークン量</div><div class="l">Mythos Previewと同水準を少ないトークンで</div></div>
+      <div class="stat"><div class="n">70万</div><div class="u">A100換算GPU時間</div><div class="l">自動レッドチーミングに投入</div></div>
+      <div class="stat"><div class="n">未超過</div><div class="u">Cyber Criticalしきい値</div><div class="l">Preparedness Framework上、Sol は未到達（公式申告）</div></div>
+    </div>
+    <p class="note" style="margin-top:10px;">出典：OpenAI公式X（7/8投稿）／OpenAI公式サイト「Previewing GPT-5.6 Sol」／Axios（6/25・7/8）／TechCrunch（6/26）</p>
+  </section>
+
+  <!-- 2 Fable5の停止と復活 -->
+  <section id="s2">
+    <div class="sec-h"><div class="no">2</div><h2>もう一つのドラマ：Fable 5の1か月</h2></div>
+    <div class="timeline">
+      <div class="row"><span class="tbadge">6/9</span><div><b>Fable 5・Mythos 5 発表</b><p>Anthropicが展開開始</p></div></div>
+      <div class="row"><span class="tbadge">6/12</span><div><b>米政府が輸出規制を指令</b><p>ジェイルブレイク発見を受け、外国籍ユーザーへのアクセス制限を要求。Anthropicは国籍をリアルタイム確認できず全面停止で対応</p></div></div>
+      <div class="row"><span class="tbadge">6/30</span><div><b>輸出規制が解除</b><p>&nbsp;</p></div></div>
+      <div class="row"><span class="tbadge">7/1</span><div><b>世界規模で再展開</b><p>新しい安全対策の分類器（99%以上ブロック・Opus 4.8へ自動振り分け）を追加</p></div></div>
+      <div class="row"><span class="tbadge">7/7→7/12</span><div><b>無償枠が延長</b><p>週利用上限50%までの無償に近い枠を、ユーザーの反発を受けて7/12まで延長</p></div></div>
+    </div>
+    <div class="secsub">停止のきっかけ</div>
+    <p class="body">Amazonの研究者が、Fable 5の安全対策を回避して既知の脆弱性を特定できる手法を発見。Anthropicが検証したところ、この手法はFable 5固有ではなく、<span class="hl">Claude Opus 4.8・GPT-5.5・Kimi K2.7</span>など、より性能の低いモデルでも同じ脆弱性を特定できることが判明した。</p>
+    <div class="secsub">GPT-5.6とFable 5、並べて見える対比</div>
+    <table class="cmp"><thead><tr><th>観点</th><th>GPT-5.6 Sol</th><th>Claude Fable 5</th></tr></thead>
+      <tbody><tr><td>制限のきっかけ</td><td>安全面の懸念から政府が要請</td><td>具体的なジェイルブレイク手法の発見</td></tr>
+      <tr><td>制限の形式</td><td>要請ベースの自主的な限定提供</td><td>国家安全保障を理由とした輸出規制指令</td></tr>
+      <tr><td>企業側の反応</td><td>「長期的な標準にすべきでない」と公に異議</td><td>検証の上で分類器を追加・安全対策を強化</td></tr>
+      <tr><td>現在の状態</td><td>7/8制限解除→7/9一般公開へ</td><td>7/1復活・7/12が無償枠の節目</td></tr></tbody></table>
+    <p class="note">※ どちらが優れている／劣っているという話ではなく、フロンティアモデル全般の構造変化として見るのが実態に近い</p>
+  </section>
+
+  <!-- 3 改めて振り返るGPT-5.6 -->
+  <section id="s3">
+    <div class="sec-h"><div class="no">3</div><h2>改めて振り返る：GPT-5.6とは何か</h2></div>
+    <div class="row2">
+      <div><p class="body">最大の変化は「1つの最新モデルを全ユーザーに提供」という従来方式から、<span class="hl">Sol（フラッグシップ）・Terra（バランス）・Luna（高速・低コスト）</span>の3ティア体制への転換。用途に応じて性能・速度・コストを選べる。</p></div>
+    </div>
+    <div class="secsub">Sol・Terra・Lunaの位置づけ（100万トークンあたり）</div>
+    <div class="cosmic-cards">
+      <div class="cc sol"><span class="body"></span><div class="nm">Sol</div><div class="role">フラッグシップ</div><div class="price2">入力<b>$5</b> 出力<b>$30</b></div></div>
+      <div class="cc terra"><span class="body"></span><div class="nm">Terra</div><div class="role">バランス型</div><div class="price2">入力<b>$2.50</b> 出力<b>$15</b></div></div>
+      <div class="cc luna"><span class="body"></span><div class="nm">Luna</div><div class="role">高速・低コスト</div><div class="price2">入力<b>$1</b> 出力<b>$6</b></div></div>
+    </div>
+    <div class="secsub">TerminalBench 2.1 のスコア</div>
+    <div class="barchart"><div class="bars">
+      <div class="bar"><div class="v">91.9%</div><div class="fill hi" style="height:91.9%;"></div><div class="lbl">Sol<br>Ultra</div></div>
+      <div class="bar"><div class="v">88.8%</div><div class="fill hi" style="height:88.8%;"></div><div class="lbl">GPT-5.6<br>Sol</div></div>
+      <div class="bar"><div class="v">88.0%</div><div class="fill mid" style="height:88.0%;"></div><div class="lbl">Mythos<br>5</div></div>
+      <div class="bar"><div class="v">84.3%</div><div class="fill hi" style="height:84.3%;"></div><div class="lbl">GPT-5.6<br>Terra</div></div>
+      <div class="bar"><div class="v">84.3%</div><div class="fill mid" style="height:84.3%;"></div><div class="lbl">Fable<br>5</div></div>
+      <div class="bar"><div class="v">83.4%</div><div class="fill" style="height:83.4%;"></div><div class="lbl">GPT<br>5.5</div></div>
+      <div class="bar"><div class="v">82.5%</div><div class="fill hi" style="height:82.5%;"></div><div class="lbl">GPT-5.6<br>Luna</div></div>
+      <div class="bar"><div class="v">78.9%</div><div class="fill mid" style="height:78.9%;"></div><div class="lbl">Opus<br>4.8</div></div>
+      <div class="bar"><div class="v">70.7%</div><div class="fill" style="height:70.7%;"></div><div class="lbl">Gemini<br>3.1 Pro</div></div>
+    </div></div>
+    <div class="secsub">何が新しいのか</div>
+    <div class="cards">
+      <div class="c"><div class="pin">1</div><h3>推論の掘り下げ</h3><p>maxモード（深い推論）とultraモード（複数サブエージェント協調）を追加</p></div>
+      <div class="c accent"><div class="pin">2</div><h3>生物学タスクの改善</h3><p>GeneBench v1でGPT-5.5より少ないトークンで強い結果</p></div>
+      <div class="c"><div class="pin">3</div><h3>大規模な安全投資</h3><p>自動レッドチーミングに70万GPU時間を投入</p></div>
+    </div>
+    <p class="note" style="margin-top:10px;">出典：OpenAI公式サイト「Previewing GPT-5.6 Sol」（TerminalBench 2.1・価格セクション）</p>
+  </section>
+
+  <!-- 4 計画1 -->
+  <section id="s4">
+    <div class="sec-h"><div class="no">4</div><h2>公開前にやっておくべき5つ</h2></div>
+    <div class="feat">
+      <div class="f"><div class="ic">①</div><b>タスクの棚卸し</b><span>Sol/Terra/Lunaへの割振り</span></div>
+      <div class="f"><div class="ic">②</div><b>基準出力を保存</b><span>体感でなく実差分で比較</span></div>
+      <div class="f"><div class="ic">③</div><b>セキュリティ注視</b><span>安全対策の更新を追う</span></div>
+      <div class="f"><div class="ic">④</div><b>ファイル整理</b><span>モデル別にプロンプト整理</span></div>
+    </div>
+    <div class="secsub">① 今のタスクを棚卸しする</div>
+    <div class="cards">
+      <div class="c"><div class="pin">Sol</div><h3>高コスト・高品質</h3><p>複雑な設計判断、長時間のエージェントタスク</p></div>
+      <div class="c accent"><div class="pin">Terra</div><h3>バランス</h3><p>日常的な文書分析、顧客対応の自動化</p></div>
+      <div class="c"><div class="pin">Luna</div><h3>低コスト・高速</h3><p>要約・下書き・大量の定型処理</p></div>
+    </div>
+    <p class="note">「とりあえず一番強いモデルに全部投げる」はコスト面で非効率になりやすい</p>
+    <div class="secsub">② 比較用の「基準出力」を今のうちに残す</div>
+    <ul class="checks">
+      <li>今使っているモデル（Fable 5・Opus 4.8・GPT-5.5など）の出力を数件保存する</li>
+      <li>公開後は同じプロンプトを投げ、体感ではなく実際の差分で比較する</li>
+      <li>比較の観点：出力の質／トークン数・料金／応答速度／長時間タスクでの安定性</li>
+    </ul>
+  </section>
+
+  <!-- 5 計画2：セキュリティ・整理 -->
+  <section id="s5">
+    <div class="sec-h"><div class="no">5</div><h2>セキュリティ動向の注視とファイル整理</h2></div>
+    <div class="secsub">③ セキュリティ・ジェイルブレーク動向を注視する</div>
+    <ul class="checks">
+      <li>Fable 5の一件は「能力が上がるほど安全評価が公開スケジュールに影響する」ことを示した</li>
+      <li>セキュリティ関連タスクにAIを使う場合、提供元の安全対策アップデートを定期チェック</li>
+      <li>重要な業務フローを単一モデルに全面依存させない</li>
+    </ul>
+    <div class="secsub">④ ファイル・プロンプトを先に整理しておく</div>
+    <div class="row2">
+      <div><p class="body">モデルが増えるほど「どのプロンプトをどのモデル向けに書いたか」が分からなくなりやすい。公開後に慌てて整理するより、簡単なフォルダ構成だけでも今のうちに決めておく。</p></div>
+      <div class="prompt"><span class="cm"># フォルダ構成の例</span><br>prompts/<br>&nbsp;&nbsp;├─ sol/<br>&nbsp;&nbsp;├─ terra/<br>&nbsp;&nbsp;├─ luna/<br>&nbsp;&nbsp;└─ baseline_before_launch/</div>
+    </div>
+    <div class="secsub">⑤ 過度な期待をしない・一次情報を待つ</div>
+    <div class="box"><h3>公開直後は特に注意</h3>
+      <ul><li>「一般公開」といっても、全プラン・全機能が最初からフル解放とは限らない</li>
+      <li>Fable 5の無償枠が土壇場で延長されたように、条件が数日で変わることもある</li>
+      <li>焦って判断するより、7/9を迎えてから一次情報を自分の目で確認する</li></ul></div>
+  </section>
+
+  <!-- 6 実践ステップ -->
+  <section id="s6">
+    <div class="sec-h"><div class="no">6</div><h2>今日からの実践ステップ</h2></div>
+    <ul class="steps">
+      <li><span class="n">1</span>今のワークフローで、何にどのモデルを使っているか書き出す</li>
+      <li><span class="n">2</span>よく使うプロンプトで、今のモデルの出力を数件保存する</li>
+      <li><span class="n">3</span>7/9を迎えたら、同じプロンプトでGPT-5.6の出力を比較する</li>
+      <li><span class="n">4</span>体感ではなく実際の差分をもとに、使い分けを決める</li>
+    </ul>
+    <div class="secsub">比較検証に使えるプロンプト例</div>
+    <div class="prompt"><span class="cm"># 基準出力を残すためのテンプレ</span><br><span class="c">&gt;</span> 次のタスクを、いつも通りの精度で実行して。出力後に「使用モデル・想定トークン数」も添えて。<br>&nbsp;&nbsp;タスク内容：〔ここに実務でよく使う指示を貼る〕<br><br><span class="cm"># GPT-5.6公開後の比較用</span><br><span class="c">&gt;</span> 上と同じタスクを実行して。前回（別モデル）の出力と比べて、変わった点を教えて</div>
+  </section>
+
+  <!-- 7 FAQ -->
+  <section id="s7">
+    <div class="sec-h"><div class="no">7</div><h2>よくある質問</h2></div>
+    <div class="faq">
+      <div class="qa"><div class="q">本当に7/9に一般公開されますか？</div><div class="a">7/8時点でOpenAI公式Xが明言しています。ただし公開範囲・条件は当日の一次情報で要確認です</div></div>
+      <div class="qa"><div class="q">Fable 5の一件はGPT-5.6と直接関係がありますか？</div><div class="a">直接の関係はありません。同時期に似た種類の懸念が両陣営で表面化した、という並行性です</div></div>
+      <div class="qa"><div class="q">今から準備する意味はありますか？</div><div class="a">断定はできませんが、基準出力やファイル整理を先に済ませておくと、公開後の判断は速くなります</div></div>
+    </div>
+  </section>
+
+  <!-- 8 これから・注意 -->
+  <section id="s8">
+    <div class="sec-h"><div class="no">8</div><h2>これからの見どころ</h2></div>
+    <div class="timeline">
+      <div class="row"><span class="tbadge">7/8今日</span><div><b>この資料の時点</b><p>準備を整えておくタイミング</p></div></div>
+      <div class="row"><span class="tbadge">7/9</span><div><b>GPT-5.6 一般公開予定</b><p>実際の提供範囲・条件を確認する</p></div></div>
+      <div class="row"><span class="tbadge">7/12</span><div><b>Fable 5 無償枠の節目</b><p>延長後の締切。以降は利用クレジット制へ</p></div></div>
+    </div>
+    <div class="secsub">読むときに留意してほしいこと</div>
+    <div class="box"><h3>この資料について</h3>
+      <ul><li>内容はすべて2026年7月8日時点で公式発表・複数の報道により確認できた情報にもとづいています</li>
+      <li>公開スケジュール・利用条件・価格は、各社の判断で今後変わる可能性があります</li>
+      <li>「必ずこうなる」といった断定・保証はしていません</li></ul></div>
+    <div class="secsub">プレゼントキット</div>
+    <p class="body">準備計画表・比較検証用プロンプト・ファイル構成テンプレート・Skillsをキットにまとめました。<a href="https://fuuuuuuma.github.io/gpt-5-6-launch-prep-guide/present.html" style="color:var(--brand-deep);">プレゼントキットのページ</a>から受け取れます。</p>
+  </section>
+
+  <footer>
+    <div class="frow">
+      <div class="lg"><svg width="132" height="30" style="color:#fff"><use href="#kawaru-logo"/></svg></div>
+      <a class="cta" href="https://fuuuuuuma.github.io/gpt-5-6-launch-prep-guide/present.html">プレゼントキットを受け取る</a>
+    </div>
+    <p class="src">出典：<a href="https://x.com/OpenAI/status/2074704958419792299">OpenAI公式X</a> ／ <a href="https://openai.com/index/previewing-gpt-5-6-sol/">OpenAI公式サイト</a> ／ <a href="https://www.anthropic.com/news/redeploying-fable-5">Anthropic公式</a> ／ TechCrunch・VentureBeat・MacRumors 他（全リストはREADMEに掲載）<br>
+      ※ 本資料は公開情報をまとめた非公式リサーチノートです。最新情報は各社公式サイトでご確認ください。</p>
+  </footer>
+</div>
+</body>
+</html>
